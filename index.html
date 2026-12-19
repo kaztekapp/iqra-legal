@@ -1,92 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mudarris Support</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mudarris: Learn Arabic &amp; Quran</title>
+  <meta name="description" content="Learn Arabic and the Quran, one lesson at a time: the alphabet, reading, tajweed, memorizing a surah, the stories of the prophets and the prayer. On iPhone and Android, in English and French.">
+  <meta name="theme-color" content="#F3F8F4">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://mudarrisapp.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mudarrisapp.com/">
+  <meta property="og:title" content="Mudarris: Learn Arabic &amp; Quran">
+  <meta property="og:description" content="Learn Arabic and the Quran, one lesson at a time. On iPhone and Android.">
+  <meta property="og:image" content="https://mudarrisapp.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6801198221">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
-      line-height: 1.7;
-      padding: 0 16px;
+    :root {
+      --mint: #F3F8F4;
+      --mint-deep: #E6F0E9;
+      --hair: #D2E2D7;
+      --ink: #14261C;
+      --ink-soft: #4A5F52;
+      --emerald: #1F7A4D;
+      --emerald-deep: #176340;
+      --gold: #AD8626;
+      --gold-soft: #F6EED6;
+      --white: #FFFFFF;
+      --arabic: 'Amiri', 'Geeza Pro', 'Noto Naskh Arabic', serif;
+      --latin: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
-    .container { max-width: 720px; margin: 0 auto; padding: 40px 0 60px; }
-    h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
-    .date { font-size: 14px; color: #64748b; margin-bottom: 32px; }
-    h2 { font-size: 20px; font-weight: 600; margin-top: 28px; margin-bottom: 12px; color: #0f172a; }
-    p { margin-bottom: 12px; color: #334155; }
-    .section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-    a { color: #10b981; }
-    ul { margin: 0 0 12px 20px; color: #334155; }
-    li { margin-bottom: 6px; }
-    hr { border: none; border-top: 1px solid #e2e8f0; margin: 48px 0 32px; }
-    .lang { font-size: 14px; margin-bottom: 24px; }
-    .footer { text-align: center; padding-top: 32px; border-top: 1px solid #e2e8f0; margin-top: 32px; color: #64748b; font-size: 14px; }
-    .footer a { display: inline-block; margin-top: 8px; padding: 10px 24px; background: #10b981; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--latin);
+      background: var(--mint);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--emerald-deep); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--emerald); outline-offset: 3px; border-radius: 10px; }
+
+    .page { max-width: 34rem; margin: 0 auto; padding: max(1rem, env(safe-area-inset-top)) 1.5rem 3rem; }
+
+    .top { display: flex; justify-content: flex-end; align-items: center; gap: 1.25rem; }
+    .top a { font-size: 0.9375rem; font-weight: 600; color: var(--emerald-deep); text-decoration: none; padding: 0.625rem 0.25rem; }
+    .lang button {
+      font: inherit; font-size: 0.9375rem; font-weight: 600; color: var(--emerald-deep);
+      background: none; border: 0; padding: 0.625rem 0.25rem; cursor: pointer;
+    }
+
+    /* The book, lifted off the page: the icon's own mint ground is the page's. */
+    .hero { text-align: center; position: relative; }
+    .hero::before {
+      content: ''; position: absolute; left: 50%; top: 4%;
+      width: 78%; aspect-ratio: 1; transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(201, 162, 58, 0.22), rgba(201, 162, 58, 0) 72%);
+      z-index: 0; pointer-events: none;
+    }
+    .book { position: relative; z-index: 1; width: min(19rem, 80vw); height: auto; display: block; margin: -0.5rem auto -1.75rem; }
+    h1 { position: relative; z-index: 1; font-size: 2.5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--emerald-deep); }
+    .meaning { margin-top: 0.5rem; display: flex; align-items: baseline; justify-content: center; gap: 0.625rem; color: var(--ink-soft); font-size: 1rem; }
+    .meaning .ar { font-family: var(--arabic); font-size: 1.75rem; line-height: 1; color: var(--gold); }
+    .pitch { margin: 1.25rem auto 0; max-width: 24rem; font-size: 1.1875rem; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+
+    .stores { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .stores a { display: inline-block; line-height: 0; border-radius: 12px; transition: transform 120ms ease; }
+    .stores a:active { transform: scale(0.97); }
+    /* Same visible height: the Play image carries its own clear space. */
+    .stores .apple img { height: 54px; width: auto; }
+    .stores .play img { height: 80px; width: auto; margin: -13px 0; }
+    .stores.other-first { flex-direction: column-reverse; }
+    @media (min-width: 40rem) {
+      .stores, .stores.other-first { flex-direction: row; justify-content: center; gap: 1rem; }
+    }
+    .platforms { margin-top: 0.75rem; text-align: center; font-size: 0.875rem; color: var(--ink-soft); }
+
+    .inside { margin-top: 3rem; background: var(--white); border-radius: 24px; padding: 0.5rem 1.5rem; box-shadow: 0 1px 0 var(--hair), 0 12px 32px -18px rgba(20, 38, 28, 0.25); }
+    .inside h2 { font-size: 1.125rem; font-weight: 700; padding: 1.25rem 0 0.25rem; }
+    .item { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; padding: 1.125rem 0; border-top: 1px solid var(--mint-deep); }
+    .item:first-of-type { border-top: 0; }
+    .item h3 { font-size: 1.0625rem; font-weight: 650; }
+    .item p { margin-top: 0.25rem; font-size: 0.9875rem; color: var(--ink-soft); }
+    .item .key { font-family: var(--arabic); font-size: 1.875rem; line-height: 1.2; color: var(--gold); direction: rtl; min-width: 5rem; text-align: right; padding-top: 0.125rem; }
+
+    .sources { margin-top: 2.5rem; padding: 0 0 0 1.25rem; border-left: 2px solid var(--gold); }
+    .sources h2, .help h2 { font-size: 1.125rem; font-weight: 700; }
+    .sources p, .help p { margin-top: 0.375rem; font-size: 0.9875rem; color: var(--ink-soft); }
+    .help { margin-top: 2.5rem; text-align: center; padding-top: 2rem; border-top: 1px solid var(--hair); }
+    .help p { max-width: 26rem; margin-left: auto; margin-right: auto; }
+    .button { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; border-radius: 999px; border: 1px solid var(--hair); background: var(--white); color: var(--emerald-deep); font-weight: 650; text-decoration: none; }
+    .button:hover { border-color: var(--emerald); }
+
+    footer { margin-top: 2.5rem; text-align: center; font-size: 0.875rem; color: var(--ink-soft); }
+    footer .maker { margin-top: 0.75rem; }
+    footer nav { margin-top: 0.5rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+    footer a { text-decoration: none; font-weight: 600; padding: 0.375rem 0; display: inline-block; }
+
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: revert; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .book { animation: rise 900ms cubic-bezier(.2, .7, .2, 1) both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Mudarris support</h1>
-    <p class="date">Mudarris: Learn Arabic &amp; Quran, by KazTek LLC</p>
-    <p class="lang"><a href="#fr">Version française</a></p>
+  <main class="page">
+    <nav class="top" aria-label="Mudarris">
+      <a href="/support/"><span data-lang="en">Help</span><span data-lang="fr">Aide</span></a>
+      <span class="lang">
+        <button type="button" id="switch" data-lang="en" lang="fr">Français</button>
+        <button type="button" id="switch-fr" data-lang="fr" lang="en">English</button>
+      </span>
+    </nav>
 
-    <div class="section">
-      <h2>Contact us</h2>
-      <p>Questions, problems or suggestions: email <a href="mailto:support@mkaztek.com">support@mkaztek.com</a>. We answer within two working days. Tell us your phone model and what you were doing when something went wrong; it helps us fix it faster.</p>
+    <header class="hero">
+      <img class="book" src="/assets/icon.png" width="640" height="640" alt="">
+      <h1>Mudarris</h1>
+      <p class="meaning">
+        <span class="ar" lang="ar" dir="rtl">مُدَرِّس</span>
+        <span data-lang="en">means teacher</span>
+        <span data-lang="fr">veut dire professeur</span>
+      </p>
+      <p class="pitch" data-lang="en">Learn Arabic and the Quran, one lesson at a time.</p>
+      <p class="pitch" data-lang="fr">Apprenez l’arabe et le Coran, une leçon à la fois.</p>
+    </header>
+
+    <div class="stores" id="stores">
+      <a class="apple" href="https://apps.apple.com/app/id6801198221">
+        <img data-lang="en" src="/assets/app-store-en.svg" alt="Download on the App Store">
+        <img data-lang="fr" src="/assets/app-store-fr.svg" alt="Télécharger dans l’App Store">
+      </a>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.iqra2.app">
+        <img data-lang="en" src="/assets/google-play-en.png" alt="Get it on Google Play">
+        <img data-lang="fr" src="/assets/google-play-fr.png" alt="Disponible sur Google Play">
+      </a>
     </div>
+    <p class="platforms" data-lang="en">For iPhone and Android, in English and French.</p>
+    <p class="platforms" data-lang="fr">Pour iPhone et Android, en français et en anglais.</p>
 
-    <div class="section">
-      <h2>Common questions</h2>
-      <ul>
-        <li><strong>Why does Mudarris need an account?</strong> It saves your progress, XP and streaks, so they follow you to a new phone. Sign up with your email after the first screens.</li>
-        <li><strong>Can I listen offline?</strong> Recitations you have played are kept on your phone and play again without a connection.</li>
-        <li><strong>How do I delete my account?</strong> Profile → Delete Account, or follow the <a href="delete-account.html">account deletion page</a>.</li>
-      </ul>
-    </div>
+    <section class="inside" aria-labelledby="inside-title">
+      <h2 id="inside-title"><span data-lang="en">What’s inside</span><span data-lang="fr">Ce que vous y trouvez</span></h2>
 
-    <div class="section">
-      <h2>Legal</h2>
-      <ul>
-        <li><a href="privacy-policy.html">Privacy policy</a></li>
-        <li><a href="terms-of-service.html">Terms of service</a></li>
-        <li><a href="delete-account.html">Delete your account</a></li>
-      </ul>
-    </div>
+      <div class="item">
+        <div>
+          <h3><span data-lang="en">The alphabet, then reading</span><span data-lang="fr">L’alphabet, puis la lecture</span></h3>
+          <p data-lang="en">Every letter, its sound and its shapes, until you read whole words. Then grammar, vocabulary and verbs.</p>
+          <p data-lang="fr">Chaque lettre, son son et ses formes, jusqu’à lire des mots entiers. Puis la grammaire, le vocabulaire et les verbes.</p>
+        </div>
+        <span class="key" lang="ar">الحروف</span>
+      </div>
 
-    <hr id="fr">
+      <div class="item">
+        <div>
+          <h3><span data-lang="en">The Quran, verse by verse</span><span data-lang="fr">Le Coran, verset par verset</span></h3>
+          <p data-lang="en">Read and listen with a translation, learn tajweed, and memorize a surah at your pace.</p>
+          <p data-lang="fr">Lisez et écoutez avec une traduction, apprenez le tajwid et mémorisez une sourate à votre rythme.</p>
+        </div>
+        <span class="key" lang="ar">القرآن</span>
+      </div>
 
-    <h1>Assistance Mudarris</h1>
+      <div class="item">
+        <div>
+          <h3><span data-lang="en">Stories of the prophets</span><span data-lang="fr">Les histoires des prophètes</span></h3>
+          <p data-lang="en">Told from the Quran and authentic hadith, with nothing added. Read them or listen.</p>
+          <p data-lang="fr">Racontées d’après le Coran et les hadiths authentiques, sans rien ajouter. À lire ou à écouter.</p>
+        </div>
+        <span class="key" lang="ar">القصص</span>
+      </div>
 
-    <div class="section">
-      <h2>Nous contacter</h2>
-      <p>Questions, problèmes ou suggestions : écrivez à <a href="mailto:support@mkaztek.com">support@mkaztek.com</a>. Nous répondons sous deux jours ouvrés. Indiquez le modèle de votre téléphone et ce que vous faisiez au moment du problème ; cela nous aide à le corriger plus vite.</p>
-    </div>
+      <div class="item">
+        <div>
+          <h3><span data-lang="en">Purification and prayer</span><span data-lang="fr">La purification et la prière</span></h3>
+          <p data-lang="en">Wudu, ghusl, tayammum and the prayer, step by step, following the Maliki school.</p>
+          <p data-lang="fr">Les ablutions, le ghusl, le tayammum et la prière, pas à pas, selon l’école malikite.</p>
+        </div>
+        <span class="key" lang="ar">الصلاة</span>
+      </div>
 
-    <div class="section">
-      <h2>Questions fréquentes</h2>
-      <ul>
-        <li><strong>Pourquoi un compte ?</strong> Il enregistre votre progression, vos XP et vos séries, pour les retrouver sur un nouveau téléphone. Inscrivez-vous avec votre e-mail après les premiers écrans.</li>
-        <li><strong>Puis-je écouter hors ligne ?</strong> Les récitations déjà écoutées restent sur votre téléphone et se relisent sans connexion.</li>
-        <li><strong>Comment supprimer mon compte ?</strong> Profil → Supprimer le compte, ou suivez la <a href="delete-account.html#fr">page de suppression</a>.</li>
-      </ul>
-    </div>
+      <div class="item">
+        <div>
+          <h3><span data-lang="en">A notebook that remembers</span><span data-lang="fr">Un carnet qui n’oublie pas</span></h3>
+          <p data-lang="en">Write what you learn, with an Arabic keyboard. Your notes come back for review, so it stays with you.</p>
+          <p data-lang="fr">Notez ce que vous apprenez, avec un clavier arabe. Vos notes reviennent en révision pour que tout reste.</p>
+        </div>
+        <span class="key" lang="ar">دفتري</span>
+      </div>
+    </section>
 
-    <div class="section">
-      <h2>Mentions légales</h2>
-      <ul>
-        <li><a href="privacy-policy.html#fr">Politique de confidentialité</a></li>
-        <li><a href="terms-of-service.html#fr">Conditions d'utilisation</a></li>
-        <li><a href="delete-account.html#fr">Supprimer votre compte</a></li>
-      </ul>
-    </div>
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title"><span data-lang="en">Where it comes from</span><span data-lang="fr">D’où cela vient</span></h2>
+      <p data-lang="en">Stories and lessons are taken from the Quran and authentic hadith only, and say nothing the sources do not say. A hadith comes with its collection and its number, so you can look it up.</p>
+      <p data-lang="fr">Les histoires et les leçons viennent uniquement du Coran et des hadiths authentiques, et ne disent rien que les sources ne disent pas. Chaque hadith est donné avec son recueil et son numéro, pour que vous puissiez le retrouver.</p>
+    </section>
 
-    <div class="footer">
-      <a href="mailto:support@mkaztek.com">Contact: support@mkaztek.com</a>
-    </div>
-  </div>
+    <section class="help" aria-labelledby="help-title">
+      <h2 id="help-title"><span data-lang="en">Need help?</span><span data-lang="fr">Besoin d’aide ?</span></h2>
+      <p data-lang="en">Read the answers to common questions, or write to <a href="mailto:support@mkaztek.com">support@mkaztek.com</a>. We answer within two working days.</p>
+      <p data-lang="fr">Lisez les réponses aux questions fréquentes, ou écrivez à <a href="mailto:support@mkaztek.com">support@mkaztek.com</a>. Nous répondons sous deux jours ouvrés.</p>
+      <a class="button" href="/support/"><span data-lang="en">Questions and answers</span><span data-lang="fr">Questions et réponses</span></a>
+    </section>
+
+    <footer>
+      <nav aria-label="Site">
+        <a href="/support/"><span data-lang="en">Help</span><span data-lang="fr">Aide</span></a>
+        <a href="/privacy-policy.html" data-hash><span data-lang="en">Privacy</span><span data-lang="fr">Confidentialité</span></a>
+        <a href="/terms-of-service.html" data-hash><span data-lang="en">Terms</span><span data-lang="fr">Conditions</span></a>
+        <a href="/delete-account.html" data-hash><span data-lang="en">Delete your account</span><span data-lang="fr">Supprimer votre compte</span></a>
+      </nav>
+      <p class="maker">© KazTek LLC</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var asked = new URLSearchParams(location.search).get('lang');
+      var lang = asked === 'fr' || asked === 'en' ? asked : location.hash === '#fr' ? 'fr' : (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
+      // The legal pages keep their French half under #fr.
+      var hashed = document.querySelectorAll('a[data-hash]');
+      function setLang(l) {
+        root.lang = l;
+        document.title = l === 'fr' ? 'Mudarris : Arabe & Coran' : 'Mudarris: Learn Arabic & Quran';
+        for (var i = 0; i < hashed.length; i++) hashed[i].hash = l === 'fr' ? 'fr' : '';
+        var help = document.querySelectorAll('a[href^="/support/"]');
+        for (var j = 0; j < help.length; j++) help[j].hash = l === 'fr' ? 'fr' : '';
+      }
+      setLang(lang);
+      document.getElementById('switch').onclick = function () { setLang('fr'); };
+      document.getElementById('switch-fr').onclick = function () { setLang('en'); };
+
+      // The visitor's own store first.
+      var ua = navigator.userAgent;
+      var android = /Android/i.test(ua);
+      if (android) document.getElementById('stores').classList.add('other-first');
+    })();
+  </script>
 </body>
 </html>

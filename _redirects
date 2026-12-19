@@ -1,0 +1,6 @@
+# The download page is now the home page; links already shared keep working.
+/get                /         301
+/get/               /         301
+/get/index.html     /         301
+/get/*              /assets/:splat  301
+/support.html       /support/ 301
