@@ -77,7 +77,7 @@
   <!-- Generated from src/data/legal/index.ts — edit that file and run node scripts/generate-legal-html.cjs. -->
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="date">Mudarris: Learn Arabic &amp; Quran · Effective Date: October 6, 2026</p>
+    <p class="date">Mudarris: Learn Arabic &amp; Quran · Effective Date: December 21, 2026</p>
     <p class="lang"><a href="#en">English</a><a href="#fr">Français</a></p>
 
     <div id="en">
@@ -97,20 +97,14 @@
       <ul>
         <li>Account: your email address, a password (stored only as a secure hash by our authentication provider, Supabase), and the display name you choose.</li>
         <li>Learning progress: your progress (letters, vocabulary, lessons, Quran reading and memorization, stories, duas and quiz results), daily activity, experience points and streaks are saved to our servers so they can follow you to another device.</li>
-        <li>Community content: messages, photos and voice messages you send in study groups, reactions, polls, discussion threads and replies, study groups you create or join, study-partner connections, challenges, and shared lessons or quizzes.</li>
-        <li>Reports and blocks: if you report content, we store the report, the reason, any details you add, and a copy of the reported content. If you block someone, we store that you blocked them.</li>
+        <li>Notes: the notes you write in the App are saved to your account so they follow you to another device.</li>
+        <li>Signing in with Apple or Google: we receive the email address and, if you choose to share it, the name that Apple or Google passes to us.</li>
       </ul>
     </div>
 
     <div class="section">
-      <h2>What Other Users Can See</h2>
-      <p>Community features are social. Your display name, and content you post, are visible to other users:</p>
-      <ul>
-        <li>Messages, photos and voice messages in a study group are visible to members of that group.</li>
-        <li>Discussion threads and replies are visible to everyone who uses the App.</li>
-        <li>Your display name, experience points and streak may appear on the leaderboard, in group activity and in partner suggestions.</li>
-      </ul>
-      <p>Photos and voice messages are stored in our cloud storage and are reachable by anyone who has their link. Do not share anything private in the community.</p>
+      <h2>Study Groups and Discussions</h2>
+      <p>Study groups and discussions are not open in this version of the App. If they open, this policy will say what other users can see before you can use them.</p>
     </div>
 
     <div class="section">
@@ -119,46 +113,41 @@
         <li>Crash and error reports: we use Sentry to receive reports when the App crashes or an error occurs. A report contains technical details such as the device model, operating system, app version and what the App was doing. If you are signed in, the report carries your account ID so we can tell repeated crashes apart; we have configured Sentry not to attach other personal information such as your IP address or email.</li>
         <li>Notifications: if you allow notifications, we store your device's push token and app language so we can tell you about new messages in your groups. Learning reminders are scheduled on your device and do not go through our servers.</li>
         <li>App updates: Expo Updates checks for new versions of the App, which sends basic technical information such as platform and app version.</li>
+        <li>Country: our sign-in provider, Supabase, records the internet address of each signed-in session. We use it only to look up your country.</li>
+        <li>Activity in the App: while the App is open and you are signed in, it tells our server every 45 seconds which kind of phone you use, the App version and which part of the App is open (for example "Quran" or "Profile"). It never sends what you read or write. We use this to know how the App is used and to improve it.</li>
       </ul>
     </div>
 
     <div class="section">
-      <h2>Microphone and Speech Recognition</h2>
-      <p>The microphone is used only when you choose to:</p>
-      <ul>
-        <li>Pronunciation practice: your speech is turned into text by your device's speech-recognition service (Apple on iOS, Google on Android). Depending on your device, this may happen on the device or on Apple's or Google's servers, under their privacy policies. We do not record or keep this audio.</li>
-        <li>Voice messages: when you record a voice message in a study group, the recording is uploaded and shared with that group.</li>
-      </ul>
-      <p>You can use the rest of the App without granting microphone access.</p>
+      <h2>Microphone</h2>
+      <p>This version of the App does not use the microphone. It will ask for it only if a feature that needs it is added, such as voice messages in study groups, and only when you choose to use that feature.</p>
     </div>
 
     <div class="section">
       <h2>Third-Party Services</h2>
       <p>We rely on these providers to run the App:</p>
       <ul>
-        <li>Supabase: accounts, database and file storage for synced progress and community content.</li>
+        <li>Supabase: accounts, database and file storage for synced progress and notes.</li>
         <li>Sentry: crash and error reports.</li>
         <li>Expo (EAS Update and Expo push service): app updates and delivering notifications.</li>
         <li>Microsoft (Edge text-to-speech) and Google (Translate text-to-speech): read Arabic, English and French text aloud. Only the text being read is sent, never your account information.</li>
+        <li>Microsoft Azure: the voices that read Arabic, English and French aloud.</li>
+        <li>Cloudflare: storage and delivery of the recorded voices, and our website.</li>
+        <li>Quran Foundation: Quran text and translations.</li>
         <li>Quran.com API, Islamic Network CDN and EveryAyah.com: Quran text, translations and recitation audio. No personal information is sent.</li>
-        <li>Apple and Google: the app stores, notifications and, on your device, speech recognition.</li>
+        <li>Apple and Google: the app stores, notifications, and signing in with Apple or Google.</li>
       </ul>
     </div>
 
     <div class="section">
       <h2>How We Use Information</h2>
       <ul>
-        <li>To provide the App: your account, syncing your progress, and running the community.</li>
-        <li>To keep the community safe: reviewing reports, removing content and suspending accounts that break our Terms.</li>
+        <li>To provide the App: your account, and syncing your progress and notes.</li>
+        <li>To understand how the App is used (which parts, on which kinds of phones, in which countries), so we can improve it.</li>
         <li>To send notifications you have turned on.</li>
         <li>To find and fix crashes and errors.</li>
       </ul>
       <p>We do not use your information for advertising or profiling, and we do not sell, rent or trade it.</p>
-    </div>
-
-    <div class="section">
-      <h2>Community Safety</h2>
-      <p>Offensive words are automatically masked in community content. You can report any message, thread, reply or user, and block users so you no longer see their content. We review reports within 24 hours and may remove content or suspend accounts that break our Terms of Service.</p>
     </div>
 
     <div class="section">
@@ -212,7 +201,7 @@
 
     <div id="fr" lang="fr">
     <h1>Politique de confidentialité</h1>
-    <p class="date">Mudarris: Learn Arabic &amp; Quran · Date d'entrée en vigueur : 6 octobre 2026</p>
+    <p class="date">Mudarris: Learn Arabic &amp; Quran · Date d'entrée en vigueur : 21 décembre 2026</p>
 
     <div class="section">
       <h2>Introduction</h2>
@@ -230,20 +219,14 @@
       <ul>
         <li>Compte : votre adresse e-mail, un mot de passe (conservé uniquement sous forme de hachage sécurisé par notre fournisseur d'authentification, Supabase) et le nom d'affichage que vous choisissez.</li>
         <li>Progression : votre progression (lettres, vocabulaire, leçons, lecture et mémorisation du Coran, histoires, invocations et résultats aux quiz), votre activité quotidienne, vos points d'expérience et vos séries sont enregistrés sur nos serveurs afin de vous suivre sur un autre appareil.</li>
-        <li>Contenu communautaire : messages, photos et messages vocaux envoyés dans les groupes d'étude, réactions, sondages, discussions et réponses, groupes d'étude que vous créez ou rejoignez, partenaires d'étude, défis, et leçons ou quiz partagés.</li>
-        <li>Signalements et blocages : si vous signalez un contenu, nous conservons le signalement, le motif, les détails éventuels et une copie du contenu signalé. Si vous bloquez quelqu'un, nous conservons ce blocage.</li>
+        <li>Notes : les notes que vous écrivez dans l'Application sont enregistrées sur votre compte, pour vous suivre sur un autre appareil.</li>
+        <li>Connexion avec Apple ou Google : nous recevons l'adresse e-mail et, si vous choisissez de le partager, le nom qu'Apple ou Google nous transmet.</li>
       </ul>
     </div>
 
     <div class="section">
-      <h2>Ce que les autres utilisateurs peuvent voir</h2>
-      <p>Les fonctionnalités communautaires sont sociales. Votre nom d'affichage et le contenu que vous publiez sont visibles par d'autres utilisateurs :</p>
-      <ul>
-        <li>Les messages, photos et messages vocaux d'un groupe d'étude sont visibles par les membres de ce groupe.</li>
-        <li>Les discussions et réponses sont visibles par tous les utilisateurs de l'Application.</li>
-        <li>Votre nom d'affichage, vos points d'expérience et votre série peuvent apparaître dans le classement, l'activité des groupes et les suggestions de partenaires.</li>
-      </ul>
-      <p>Les photos et messages vocaux sont conservés dans notre stockage en ligne et accessibles à toute personne disposant de leur lien. Ne partagez rien de privé dans la communauté.</p>
+      <h2>Groupes d'étude et discussions</h2>
+      <p>Les groupes d'étude et les discussions ne sont pas ouverts dans cette version de l'Application. S'ils ouvrent, cette politique dira ce que les autres utilisateurs peuvent voir avant que vous puissiez les utiliser.</p>
     </div>
 
     <div class="section">
@@ -252,46 +235,41 @@
         <li>Rapports de plantage et d'erreur : nous utilisons Sentry pour recevoir un rapport lorsque l'Application plante ou qu'une erreur survient. Un rapport contient des détails techniques comme le modèle de l'appareil, le système d'exploitation, la version de l'Application et ce qu'elle faisait. Si vous êtes connecté, le rapport contient l'identifiant de votre compte, pour distinguer les plantages répétés ; Sentry est configuré pour ne joindre aucune autre information personnelle, comme votre adresse IP ou votre e-mail.</li>
         <li>Notifications : si vous les autorisez, nous conservons le jeton de notification de votre appareil et la langue de l'Application afin de vous prévenir des nouveaux messages dans vos groupes. Les rappels d'apprentissage sont programmés sur votre appareil et ne passent pas par nos serveurs.</li>
         <li>Mises à jour : Expo Updates vérifie les nouvelles versions de l'Application, ce qui transmet des informations techniques de base comme la plateforme et la version.</li>
+        <li>Pays : notre fournisseur de connexion, Supabase, enregistre l'adresse internet de chaque session connectée. Nous ne l'utilisons que pour trouver votre pays.</li>
+        <li>Activité dans l'Application : tant que l'Application est ouverte et que vous êtes connecté, elle indique à notre serveur toutes les 45 secondes le type de téléphone, la version de l'Application et la partie de l'Application ouverte (par exemple « Coran » ou « Profil »). Elle n'envoie jamais ce que vous lisez ou écrivez. Nous nous en servons pour savoir comment l'Application est utilisée et l'améliorer.</li>
       </ul>
     </div>
 
     <div class="section">
-      <h2>Microphone et reconnaissance vocale</h2>
-      <p>Le microphone n'est utilisé que lorsque vous le choisissez :</p>
-      <ul>
-        <li>Entraînement à la prononciation : votre voix est transcrite par le service de reconnaissance vocale de votre appareil (Apple sur iOS, Google sur Android). Selon l'appareil, cela peut se faire sur l'appareil ou sur les serveurs d'Apple ou de Google, selon leurs politiques de confidentialité. Nous n'enregistrons ni ne conservons cet audio.</li>
-        <li>Messages vocaux : lorsque vous enregistrez un message vocal dans un groupe d'étude, l'enregistrement est envoyé et partagé avec ce groupe.</li>
-      </ul>
-      <p>Vous pouvez utiliser le reste de l'Application sans autoriser l'accès au microphone.</p>
+      <h2>Microphone</h2>
+      <p>Cette version de l'Application n'utilise pas le microphone. Elle ne le demandera que si une fonctionnalité qui en a besoin est ajoutée, comme les messages vocaux dans les groupes d'étude, et seulement lorsque vous choisirez de l'utiliser.</p>
     </div>
 
     <div class="section">
       <h2>Services tiers</h2>
       <p>Nous faisons appel à ces prestataires pour faire fonctionner l'Application :</p>
       <ul>
-        <li>Supabase : comptes, base de données et stockage de fichiers pour la progression synchronisée et le contenu communautaire.</li>
+        <li>Supabase : comptes, base de données et stockage de fichiers pour la progression et les notes synchronisées.</li>
         <li>Sentry : rapports de plantage et d'erreur.</li>
         <li>Expo (EAS Update et service de notifications Expo) : mises à jour et envoi des notifications.</li>
         <li>Microsoft (synthèse vocale Edge) et Google (synthèse vocale de Google Traduction) : lecture à voix haute de textes en arabe, anglais et français. Seul le texte lu est envoyé, jamais vos informations de compte.</li>
+        <li>Microsoft Azure : les voix qui lisent l'arabe, l'anglais et le français à voix haute.</li>
+        <li>Cloudflare : stockage et diffusion des voix enregistrées, et notre site web.</li>
+        <li>Quran Foundation : texte du Coran et traductions.</li>
         <li>API Quran.com, CDN Islamic Network et EveryAyah.com : texte du Coran, traductions et récitations audio. Aucune information personnelle n'est envoyée.</li>
-        <li>Apple et Google : les boutiques d'applications, les notifications et, sur votre appareil, la reconnaissance vocale.</li>
+        <li>Apple et Google : les boutiques d'applications, les notifications, et la connexion avec Apple ou Google.</li>
       </ul>
     </div>
 
     <div class="section">
       <h2>Comment nous utilisons les informations</h2>
       <ul>
-        <li>Pour fournir l'Application : votre compte, la synchronisation de votre progression et le fonctionnement de la communauté.</li>
-        <li>Pour protéger la communauté : examiner les signalements, supprimer des contenus et suspendre les comptes qui enfreignent nos Conditions.</li>
+        <li>Pour fournir l'Application : votre compte, et la synchronisation de votre progression et de vos notes.</li>
+        <li>Pour comprendre comment l'Application est utilisée (quelles parties, sur quels types de téléphones, dans quels pays), afin de l'améliorer.</li>
         <li>Pour envoyer les notifications que vous avez activées.</li>
         <li>Pour détecter et corriger les plantages et les erreurs.</li>
       </ul>
       <p>Nous n'utilisons pas vos informations à des fins publicitaires ou de profilage, et nous ne les vendons, louons ni échangeons.</p>
-    </div>
-
-    <div class="section">
-      <h2>Sécurité de la communauté</h2>
-      <p>Les mots offensants sont automatiquement masqués dans le contenu communautaire. Vous pouvez signaler tout message, discussion, réponse ou utilisateur, et bloquer des utilisateurs pour ne plus voir leur contenu. Nous examinons les signalements sous 24 heures et pouvons supprimer des contenus ou suspendre des comptes qui enfreignent nos Conditions d'utilisation.</p>
     </div>
 
     <div class="section">
